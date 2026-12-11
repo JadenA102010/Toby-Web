@@ -4672,18 +4672,11 @@
   // Simulated loading timer (~4s), then the chooser dialog.
   var p = 0;
   var timer = setInterval(function () {
-    p = Math.min(100, p + 3 + Math.floor(Math.random() * 7));
-    fill.style.width = p + "%";
-    pct.textContent = p + "%";
-    phase.textContent = PHASES[Math.min(PHASES.length - 1, Math.floor(p / 40))];
-    if (p >= 100) {
-      clearInterval(timer);
-      var saved = recall(MODE_KEY);
-      if (saved === "stay") { unmuteSiteAudio(); reveal(); return; }
+    var saved = recall(MODE_KEY);
+    if (saved === "stay") { unmuteSiteAudio(); reveal(); return; }
       ask.classList.add("on");
-      var el = document.getElementById(saved === "blob" ? "cov-blob" : "cov-blank");
-      if (el) el.focus();
-    }
+    var el = document.getElementById(saved === "blob" ? "cov-blob" : "cov-blank");
+    if (el) el.focus();
   }, 110);
 })();
 </script>
